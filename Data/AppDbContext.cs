@@ -66,6 +66,8 @@ namespace ApontamentoAPI.Data
             e.HasKey(x => x.Email);
             e.Property(x => x.Email).HasMaxLength(100);
             e.Property(x => x.Name).HasMaxLength(50);
+            e.Property(x => x.InitialDate).HasColumnType("datetime2(0)");
+            e.Property(x => x.EndDate).HasColumnType("datetime2(0)");
         });
 
         modelBuilder.Entity<ProductionEntity>(e =>
@@ -78,6 +80,7 @@ namespace ApontamentoAPI.Data
             e.Property(x => x.Quantity).HasColumnType("numeric(18,2)");
             e.Property(x => x.MaterialCode).HasMaxLength(50);
             e.Property(x => x.CycleTime).HasColumnType("numeric(18,2)");
+            e.Property(x => x.Date).HasColumnType("datetime2(0)");
             e.HasIndex(x => new { x.Email, x.Order, x.Date });
             e.HasOne(x => x.User)
                 .WithMany()

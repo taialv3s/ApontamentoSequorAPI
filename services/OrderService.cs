@@ -89,6 +89,11 @@ namespace ApontamentoAPI.services
             if (order is null)
                 return new SetProductionResponse(201, "E", "Falha no apontamento - Ordem não cadastrada!");
 
+            bool materialValido = order.Product.ProductMaterials.Any(pm => pm.MaterialCode == request.MaterialCode);
+            
+            if(!materialValido)
+                return new SetProductionResponse(201,"E", "Falha no apontamento - Material não cadastrado para o produto da ordem");
+
             if(!TryCombineDateTime(request.ProductionDate, request.ProductionTime, out DateTime productionDateTime))
                 return new SetProductionResponse(201,"E", "Falha no apontamento - Data e hora inválidas");
 
@@ -124,8 +129,7 @@ namespace ApontamentoAPI.services
             if (string.IsNullOrWhiteSpace(dateStr) || string.IsNullOrWhiteSpace(timeStr))
                 return false;
 
-            string[] dateFormats = { "yyyy-MM-dd", "dd/MM/yyyy", "M/d/yyyy" };
-            if (!DateTime.TryParseExact(dateStr.Trim(), dateFormats, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime d))
+            if (!DateTime.TryParseExact(dateStr.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime d))
                 return false;
 
             TimeSpan time = TimeSpan.Zero;
